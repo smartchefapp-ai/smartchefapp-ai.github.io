@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Eliminar mi cuenta · SmartChef</title>
+  <meta name="description" content="Cómo eliminar tu cuenta de SmartChef y qué datos se borran, desde la app o por correo electrónico." />
+  <meta name="theme-color" content="#0B0B0F" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://smartchefapp-ai.github.io/delete-account.html" />
+  <link rel="icon" type="image/png" href="assets/app_icon.png?v=2" />
+  <link rel="apple-touch-icon" href="assets/app_icon.png?v=2" />
+  <style>
+    :root {
+      --bg: #0b0b0f;
+      --surface: #15151d;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f6f6f8;
+      --muted: #a1a1ad;
+      --flame: #ff6b2c;
+      --flame-2: #ffb03a;
+      --danger: #e5484d;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(800px 420px at 20% -10%, rgba(255, 107, 44, 0.14), transparent 62%),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--flame-2); }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 11, 15, 0.72);
+      backdrop-filter: blur(14px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .wrap { width: min(880px, calc(100% - 40px)); margin: 0 auto; }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-size: 1.05rem;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: block;
+      flex: 0 0 auto;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    .nav a.back {
+      font-size: 0.88rem;
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .nav a.back:hover { color: var(--text); }
+
+    main { padding: 54px 0 72px; }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 107, 44, 0.35);
+      background: rgba(255, 107, 44, 0.10);
+      color: var(--flame-2);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 18px 0 10px;
+      font-size: clamp(1.9rem, 4.4vw, 2.7rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+    }
+
+    .updated { margin: 0 0 30px; color: var(--muted); font-size: 0.9rem; }
+
+    .intro {
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+      padding: 22px 24px;
+      margin-bottom: 34px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .intro strong { color: var(--text); }
+
+    h2 {
+      margin: 40px 0 12px;
+      font-size: 1.32rem;
+      letter-spacing: -0.02em;
+      scroll-margin-top: 84px;
+    }
+
+    h3 { margin: 24px 0 8px; font-size: 1.02rem; }
+
+    p { margin: 0 0 14px; }
+
+    ul, ol { margin: 0 0 16px; padding-left: 22px; }
+    li { margin-bottom: 8px; }
+
+    .steps {
+      counter-reset: step;
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .steps li {
+      position: relative;
+      padding: 14px 18px 14px 56px;
+      margin-bottom: 10px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .steps li::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      left: 16px;
+      top: 14px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #1a0a00;
+      background: linear-gradient(135deg, var(--flame-2), var(--flame));
+    }
+
+    .note {
+      border-left: 3px solid var(--flame);
+      background: rgba(255, 107, 44, 0.07);
+      border-radius: 0 12px 12px 0;
+      padding: 14px 18px;
+      margin: 18px 0;
+      font-size: 0.94rem;
+    }
+
+    .danger {
+      border-left: 3px solid var(--danger);
+      background: rgba(229, 72, 77, 0.08);
+      border-radius: 0 12px 12px 0;
+      padding: 14px 18px;
+      margin: 18px 0;
+      font-size: 0.94rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 22px;
+      font-size: 0.9rem;
+      display: block;
+      overflow-x: auto;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th { background: rgba(255, 255, 255, 0.04); font-weight: 700; }
+
+    .contact {
+      border-radius: 20px;
+      border: 1px solid rgba(255, 107, 44, 0.28);
+      background:
+        radial-gradient(400px 180px at 15% 0%, rgba(255, 107, 44, 0.18), transparent 70%),
+        var(--surface);
+      padding: 26px;
+      margin-top: 40px;
+    }
+
+    .contact h2 { margin-top: 0; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      color: #1a0a00;
+      background: linear-gradient(135deg, var(--flame-2), var(--flame));
+      box-shadow: 0 10px 28px rgba(255, 107, 44, 0.28);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 44px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    footer .wrap {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--text); }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .footer-brand img {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      display: block;
+    }
+
+    @media (max-width: 640px) {
+      main { padding-top: 38px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="./">
+        <img class="brand-mark" src="assets/app_icon.png?v=2" alt="" width="34" height="34" />
+        <span>SmartChef</span>
+      </a>
+      <a class="back" href="./">← Volver al inicio</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <span class="eyebrow">Privacidad</span>
+    <h1>Eliminar mi cuenta y mis datos</h1>
+    <p class="updated">Última actualización: 24 de noviembre de 2026</p>
+
+    <div class="intro">
+      En SmartChef puedes eliminar tu cuenta y todos los datos asociados <strong>en cualquier
+      momento</strong>, sin costo y sin necesidad de contactar a soporte. También puedes escribirnos si
+      prefieres que lo hagamos por ti.
+    </div>
+
+    <h2 id="app">1. Eliminar la cuenta desde la app (recomendado)</h2>
+    <ol class="steps">
+      <li>Abre SmartChef e inicia sesión con la cuenta que quieres eliminar.</li>
+      <li>Entra en <strong>El Súper Menú</strong> (pestaña de perfil y ajustes).</li>
+      <li>Baja hasta la sección <strong>Cuenta</strong>.</li>
+      <li>Pulsa <strong>«Eliminar mi cuenta y datos»</strong> (opción en rojo).</li>
+      <li>Lee el aviso y confirma con <strong>«Eliminar definitivamente»</strong>.</li>
+    </ol>
+    <p>
+      El borrado se procesa en el servidor en segundos. Al terminar, la app cierra tu sesión y vuelve a
+      la pantalla de acceso. Puedes seguir usando SmartChef como Invitado o crear una cuenta nueva.
+    </p>
+
+    <div class="note">
+      <strong>Si usas SmartChef como Invitado</strong> no existe una cuenta en la nube que eliminar: tus
+      recetas se guardan solo en tu dispositivo. Para borrarlas, desinstala la app o usa
+      <em>Limpiar Caché Local</em> en el mismo menú.
+    </div>
+
+    <h2 id="correo">2. Eliminar la cuenta por correo electrónico</h2>
+    <p>
+      Si no puedes acceder a la app, escríbenos desde el correo asociado a tu cuenta a
+      <a href="mailto:smartchefsupport@gmail.com?subject=Eliminar%20mi%20cuenta">smartchefsupport@gmail.com</a>
+      con el asunto <strong>«Eliminar mi cuenta»</strong>.
+    </p>
+    <ul>
+      <li>Podemos pedirte una verificación adicional para confirmar que eres el titular de la cuenta.</li>
+      <li>Procesaremos la solicitud en un plazo máximo de <strong>30 días naturales</strong>.</li>
+      <li>Te enviaremos una confirmación cuando el borrado esté completo.</li>
+    </ul>
+    <p style="margin-top:18px">
+      <a class="btn" href="mailto:smartchefsupport@gmail.com?subject=Eliminar%20mi%20cuenta">
+        Escribir a soporte
+      </a>
+    </p>
+
+    <h2 id="datos">3. Qué datos se eliminan</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Dato</th>
+          <th>Qué ocurre al eliminar la cuenta</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Cuenta de usuario</td>
+          <td>Se elimina de Supabase Auth: correo, contraseña cifrada, perfil y sesiones activas.</td>
+        </tr>
+        <tr>
+          <td>Recetas guardadas</td>
+          <td>Se borran todas las filas de <code>saved_recipes</code> asociadas a tu usuario.</td>
+        </tr>
+        <tr>
+          <td>Foto de perfil</td>
+          <td>Se elimina junto con el perfil. La copia local del dispositivo se borra al cerrar sesión.</td>
+        </tr>
+        <tr>
+          <td>Preferencias locales</td>
+          <td>Quedan en tu dispositivo hasta que desinstales la app o uses «Limpiar Caché Local».</td>
+        </tr>
+        <tr>
+          <td>Recetas ya compartidas</td>
+          <td>Los enlaces o capturas que compartiste con otras personas no se pueden recuperar ni borrar de terceros.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 id="conservacion">4. Conservación y copias de seguridad</h2>
+    <p>
+      El borrado de la cuenta es inmediato en la base de datos principal. Los proveedores de
+      infraestructura pueden conservar copias de seguridad cifradas durante un periodo limitado (hasta
+      30 días) antes de que se sobrescriban automáticamente. Esas copias no se usan para ningún otro fin.
+    </p>
+    <p>
+      Podemos conservar registros mínimos de facturación o de prevención de fraude cuando la ley nos
+      obligue a ello, disociados de tu perfil siempre que sea posible.
+    </p>
+
+    <h2 id="suscripcion">5. Suscripción Premium</h2>
+    <div class="danger">
+      <strong>Importante:</strong> eliminar tu cuenta de SmartChef <strong>no cancela</strong> una
+      suscripción activa de Google Play o de la App Store.
+    </div>
+    <p>
+      Si tienes Premium, cancélalo antes desde <em>Google Play → Pagos y suscripciones</em> o desde
+      <em>Ajustes de tu iPhone → Apple ID → Suscripciones</em>. Así evitarás cargos futuros.
+    </p>
+
+    <h2 id="contacto">6. Contacto</h2>
+    <div class="contact">
+      <h2>¿Necesitas ayuda?</h2>
+      <p>
+        Escríbenos y te acompañamos en el proceso. También puedes consultar las
+        <a href="terms.html">Condiciones del Servicio</a> y la
+        <a href="privacy.html">Política de Privacidad</a>.
+      </p>
+      <p style="margin-bottom:0">
+        <strong>Correo:</strong>
+        <a href="mailto:smartchefsupport@gmail.com">smartchefsupport@gmail.com</a><br />
+        <strong>Responsable:</strong> Equipo SmartChef · México
+      </p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span class="footer-brand">
+        <img src="assets/app_icon.png?v=2" alt="" width="22" height="22" />
+        <span>© <span id="year">2026</span> SmartChef</span>
+      </span>
+      <span>
+        <a href="./">Inicio</a> ·
+        <a href="privacy.html">Privacidad</a> ·
+        <a href="terms.html">Condiciones</a> ·
+        <a href="mailto:smartchefsupport@gmail.com">smartchefsupport@gmail.com</a>
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = String(new Date().getFullYear());
+  </script>
+</body>
+</html>

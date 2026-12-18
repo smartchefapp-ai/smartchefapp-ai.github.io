@@ -1,18 +1,269 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>SmartChef</title>
-  <meta name="robots" content="index, follow" />
-  <link rel="icon" type="image/png" href="assets/app_icon.png" />
-  <link rel="apple-touch-icon" href="assets/app_icon.png" />
-  <link rel="canonical" href="https://smartchefapp-ai.github.io/smartchef/" />
-  <meta http-equiv="refresh" content="0; url=https://smartchefapp-ai.github.io/smartchef/" />
-  <script>window.location.replace("https://smartchefapp-ai.github.io/smartchef/");</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartChef · Recetas con IA desde tu despensa</title>
+<meta name="description" content="Escanea tu despensa y crea recetas personalizadas con IA en segundos.">
+<meta name="theme-color" content="#0B0B0F">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://smartchefapp-ai.github.io/" />
+<meta property="og:type" content="website">
+<meta property="og:title" content="SmartChef · Recetas con IA desde tu despensa">
+<meta property="og:description" content="Escanea tu despensa y crea recetas personalizadas con IA en segundos.">
+<meta property="og:image" content="https://smartchefapp-ai.github.io/assets/app_icon.png?v=2">
+<meta property="og:url" content="https://smartchefapp-ai.github.io/">
+<link rel="icon" type="image/png" href="assets/app_icon.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={theme:{extend:{fontFamily:{display:['"Plus Jakarta Sans"','sans-serif'],sans:['Inter','sans-serif']},colors:{bg:'#0B0C0E',card:'#15171C'}}}}
+</script>
+<style>
+html{scroll-behavior:smooth}
+body{background:#0B0C0E;color:#F3EEE9;font-family:Inter,sans-serif}
+.flame{background:linear-gradient(135deg,#FF6B00,#FF2E00)}
+.flame-text{background:linear-gradient(135deg,#FF8A2B,#FF2E00);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{background:#15171C;border:1px solid rgba(255,255,255,.08);border-radius:1.5rem}
+.glass{background:rgba(21,23,28,.65);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.08)}
+.btn{transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px rgba(255,80,0,.55)}
+.btn:active{transform:translateY(0)}
+.glow{position:absolute;inset:auto;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(255,80,0,.22),transparent 65%);pointer-events:none}
+.phone{width:290px;height:590px;border-radius:2.6rem;border:8px solid #22252C;background:#0B0C0E;box-shadow:0 40px 80px -20px rgba(255,70,0,.35);position:relative;overflow:hidden}
+.scanline{position:absolute;left:8%;right:8%;height:2px;background:linear-gradient(90deg,transparent,#FF6B00,transparent);animation:scan 2.4s ease-in-out infinite}
+@keyframes scan{0%,100%{top:12%}50%{top:82%}}
+.pane{position:absolute;inset:0;padding:44px 16px 16px;opacity:0;transform:translateY(12px);transition:.5s;pointer-events:none}
+.pane.on{opacity:1;transform:none;pointer-events:auto}
+.chip{border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:.25rem .7rem;font-size:.75rem}
+.lang button{padding:.3rem .65rem;border-radius:999px;font-size:.78rem;font-weight:600;color:#9d948c}
+.lang button.active{background:#fff;color:#0B0C0E}
+a:focus-visible,button:focus-visible{outline:2px solid #FF6B00;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
 </head>
-<body>
-  <p style="text-align:center;margin:18vh 0 0"><img src="assets/app_icon.png" alt="SmartChef" width="96" height="96" /></p>
-  <p style="text-align:center">Redirigiendo a <a href="https://smartchefapp-ai.github.io/smartchef/">SmartChef</a>…</p>
+<body class="antialiased">
+
+<!-- NAVBAR -->
+<header class="fixed top-3 inset-x-0 z-50 px-3">
+  <nav class="glass max-w-6xl mx-auto rounded-full flex items-center justify-between pl-3 pr-2 py-2">
+    <a href="#" class="flex items-center gap-2 font-display font-extrabold text-lg">
+      <img src="assets/app_icon.png?v=2" alt="SmartChef" class="w-9 h-9 rounded-xl object-cover bg-card">SmartChef
+    </a>
+    <div class="hidden md:flex items-center gap-7 text-sm text-stone-300">
+      <a href="#funciones" class="hover:text-white" data-i18n="nav_features">Funciones</a>
+      <a href="#como" class="hover:text-white" data-i18n="nav_how">Cómo funciona</a>
+      <a href="#pro" class="hover:text-white" data-i18n="nav_pro">SmartChef Pro</a>
+    </div>
+    <div class="flex items-center gap-2">
+      <div class="lang flex bg-white/5 rounded-full p-0.5" role="group" aria-label="Idioma / Language">
+        <button type="button" data-lang="es">ES</button><button type="button" data-lang="en">EN</button>
+      </div>
+      <a href="https://play.google.com/store/apps/details?id=com.cooksmart.cooksmart_flutter" target="_blank" rel="noopener" class="btn flame rounded-full px-4 py-2 text-sm font-semibold text-white" data-i18n="nav_cta">Descargar App</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="relative overflow-hidden pt-32 pb-20 px-5">
+  <div class="glow -top-40 -right-40"></div>
+  <div class="glow -bottom-60 -left-60 opacity-60"></div>
+  <div class="relative max-w-6xl mx-auto grid lg:grid-cols-2 gap-14 items-center">
+    <div>
+      <span class="inline-block chip bg-white/5 text-orange-200 mb-6" data-i18n="badge">✨ Asistente Culinario con Inteligencia Artificial</span>
+      <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl leading-[1.05] tracking-tight">
+        <span data-i18n="h1a">Tu despensa ya tiene la cena.</span>
+        <span class="flame-text" data-i18n="h1b">SmartChef la cocina contigo.</span>
+      </h1>
+      <p class="mt-6 text-lg text-stone-300 max-w-xl" data-i18n="sub">Escanea tu despensa y crea recetas personalizadas con IA en segundos. Aprovecha lo que ya tienes, ahorra dinero y di adiós al desperdicio de comida.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="https://play.google.com/store/apps/details?id=com.cooksmart.cooksmart_flutter" target="_blank" rel="noopener" class="btn flex items-center gap-3 bg-white text-black rounded-2xl px-5 py-3">
+          <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="#00D26A" d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.6-.6-1.2V3c0-.6.2-1 .6-1.2z"/><path fill="#FFC107" d="m17.2 8.6-3.4 3.4 3.4 3.4 3.9-2.2c1-.6 1-1.8 0-2.4z"/><path fill="#FF3D3D" d="M13.8 12 3.6 22.2c.4.3 1 .2 1.6-.1l12-6.7z"/><path fill="#00B0FF" d="m17.2 8.6-12-6.7c-.6-.3-1.2-.4-1.6-.1z"/></svg>
+          <span class="text-left leading-tight"><span class="block text-[10px] font-medium" data-i18n="gp_small">DISPONIBLE EN</span><span class="block font-display font-bold text-lg">Google Play</span></span>
+        </a>
+        <div class="flex items-center gap-3 rounded-2xl px-5 py-3 card opacity-80 cursor-not-allowed" aria-disabled="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.700-3-1.900-3.600-2-1.500-.2-3 .9-3.800.9s-2-.9-3.300-.8c-1.700 0-3.300 1-4.200 2.500-1.800 3.100-.5 7.700 1.300 10.200.9 1.200 1.900 2.600 3.200 2.500 1.300 0 1.800-.8 3.300-.8s2 .8 3.300.8c1.400 0 2.200-1.200 3.100-2.500 1-1.400 1.400-2.800 1.400-2.900-.1 0-2.800-1.100-2.800-4.100zM13.900 5.200c.7-.9 1.200-2 1-3.200-1 0-2.300.7-3 1.600-.7.800-1.200 2-1.100 3.100 1.200.1 2.400-.6 3.100-1.500z"/></svg>
+          <span class="text-left leading-tight"><span class="block text-[10px] text-stone-400">App Store</span><span class="block font-display font-bold text-lg" data-i18n="soon">Próximamente</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHONE -->
+    <div class="flex justify-center">
+      <div class="phone" id="phone" aria-label="SmartChef">
+        <div class="absolute top-2 left-1/2 -translate-x-1/2 w-24 h-5 bg-black rounded-full z-10"></div>
+        <!-- pane 1: scan -->
+        <div class="pane on" data-pane="0">
+          <p class="font-display font-bold text-base" data-i18n="ph_scan">Escaneando tu despensa…</p>
+          <div class="relative mt-3 h-52 rounded-2xl overflow-hidden" style="background:linear-gradient(160deg,#2a1a10,#15171C)">
+            <div class="absolute inset-0 grid grid-cols-3 gap-2 p-4 text-4xl place-items-center">
+              <span>🍅</span><span>🧅</span><span>🥫</span><span>🍝</span><span>🧄</span><span>🫒</span>
+            </div>
+            <div class="scanline"></div>
+          </div>
+          <div class="mt-3 flex flex-wrap gap-1.5">
+            <span class="chip bg-orange-500/15 text-orange-200" data-i18n="i1">Tomate</span>
+            <span class="chip bg-orange-500/15 text-orange-200" data-i18n="i2">Cebolla</span>
+            <span class="chip bg-orange-500/15 text-orange-200" data-i18n="i3">Atún en lata</span>
+            <span class="chip bg-orange-500/15 text-orange-200" data-i18n="i4">Pasta</span>
+            <span class="chip bg-orange-500/15 text-orange-200" data-i18n="i5">Ajo</span>
+          </div>
+          <div class="absolute bottom-4 inset-x-4 flame rounded-2xl text-center py-3 font-semibold text-sm" data-i18n="ph_btn">Crear receta con IA</div>
+        </div>
+        <!-- pane 2: recipe -->
+        <div class="pane" data-pane="1">
+          <div class="h-28 rounded-2xl flex items-center justify-center text-6xl" style="background:linear-gradient(160deg,#FF6B00,#FF2E00)">🍝</div>
+          <p class="mt-3 font-display font-bold text-lg leading-tight" data-i18n="ph_title">Pasta cremosa de atún y tomate</p>
+          <div class="mt-2 flex gap-2 text-xs"><span class="chip">🔥 420 kcal</span><span class="chip">⏱ 20 min</span><span class="chip">👥 2</span></div>
+          <ol class="mt-4 space-y-2.5 text-[13px] text-stone-300">
+            <li class="flex gap-2"><span class="flame w-5 h-5 shrink-0 rounded-full text-[11px] font-bold flex items-center justify-center">1</span><span data-i18n="s1">Hierve la pasta 9 minutos.</span></li>
+            <li class="flex gap-2"><span class="flame w-5 h-5 shrink-0 rounded-full text-[11px] font-bold flex items-center justify-center">2</span><span data-i18n="s2">Sofríe cebolla y ajo; añade el tomate.</span></li>
+            <li class="flex gap-2"><span class="flame w-5 h-5 shrink-0 rounded-full text-[11px] font-bold flex items-center justify-center">3</span><span data-i18n="s3">Mezcla el atún y sirve caliente.</span></li>
+          </ol>
+          <div class="absolute bottom-4 inset-x-4 card rounded-2xl text-center py-3 text-sm font-semibold">🔊 <span data-i18n="ph_read">Leer en voz alta</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="relative text-center mt-6 text-xs text-stone-500"><button type="button" id="phoneToggle" class="underline underline-offset-4 hover:text-stone-300" data-i18n="ph_toggle">Cambiar vista del teléfono</button></p>
+</section>
+
+<!-- HOW -->
+<section id="como" class="py-24 px-5">
+  <div class="max-w-6xl mx-auto">
+    <h2 class="font-display font-extrabold text-3xl sm:text-4xl max-w-2xl" data-i18n="how_h">De la despensa al plato en tres pasos</h2>
+    <div class="mt-12 grid md:grid-cols-3 gap-5">
+      <article class="card p-7">
+        <div class="flame w-11 h-11 rounded-2xl flex items-center justify-center font-display font-extrabold">1</div>
+        <h3 class="mt-5 font-display font-bold text-xl" data-i18n="st1_t">Escanea tu despensa</h3>
+        <p class="mt-2 text-stone-400" data-i18n="st1_d">Usa la cámara o elige ingredientes rápidos con un toque.</p>
+      </article>
+      <article class="card p-7">
+        <div class="flame w-11 h-11 rounded-2xl flex items-center justify-center font-display font-extrabold">2</div>
+        <h3 class="mt-5 font-display font-bold text-xl" data-i18n="st2_t">Ajusta a tu medida</h3>
+        <p class="mt-2 text-stone-400" data-i18n="st2_d">Elige de 1 a 6 porciones, el tiempo (15, 30, 45 o 60 min) y filtros: Desayuno, Comida/Cena, Postre, dificultad y dietas como vegetariana, vegana, keto o sin alérgenos.</p>
+      </article>
+      <article class="card p-7">
+        <div class="flame w-11 h-11 rounded-2xl flex items-center justify-center font-display font-extrabold">3</div>
+        <h3 class="mt-5 font-display font-bold text-xl" data-i18n="st3_t">Cocina paso a paso</h3>
+        <p class="mt-2 text-stone-400" data-i18n="st3_d">Sigue la receta con temporizadores y lectura en voz alta mientras tienes las manos ocupadas.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES BENTO -->
+<section id="funciones" class="py-24 px-5">
+  <div class="max-w-6xl mx-auto">
+    <h2 class="font-display font-extrabold text-3xl sm:text-4xl max-w-2xl" data-i18n="feat_h">Todo lo que necesitas para cocinar sin pensar</h2>
+    <div class="mt-12 grid md:grid-cols-6 gap-5">
+      <article class="card p-8 md:col-span-4 relative overflow-hidden">
+        <div class="glow -right-32 -top-32 opacity-70"></div>
+        <div class="relative text-4xl">📷</div>
+        <h3 class="relative mt-4 font-display font-bold text-2xl" data-i18n="f1_t">Escáner visual con IA</h3>
+        <p class="relative mt-2 text-stone-400 max-w-md" data-i18n="f1_d">Toma una foto o elige una imagen de tu galería y SmartChef detecta los ingredientes por ti.</p>
+      </article>
+      <article class="card p-8 md:col-span-2">
+        <div class="text-4xl">🔥</div>
+        <h3 class="mt-4 font-display font-bold text-xl" data-i18n="f2_t">Calorías reales por porción</h3>
+        <p class="mt-2 text-stone-400" data-i18n="f2_d">Sabes lo que comes antes de cocinar.</p>
+      </article>
+      <article class="card p-8 md:col-span-2">
+        <div class="text-4xl">🎙️</div>
+        <h3 class="mt-4 font-display font-bold text-xl" data-i18n="f3_t">Modo cocina manos libres</h3>
+        <p class="mt-2 text-stone-400" data-i18n="f3_d">La app te lee cada paso en voz alta.</p>
+      </article>
+      <article class="card p-8 md:col-span-2">
+        <div class="text-4xl">🔗</div>
+        <h3 class="mt-4 font-display font-bold text-xl" data-i18n="f4_t">Importa recetas de la web</h3>
+        <p class="mt-2 text-stone-400" data-i18n="f4_d">Pega un enlace y guárdala en tu cuenta.</p>
+      </article>
+      <article class="card p-8 md:col-span-2">
+        <div class="text-4xl">💬</div>
+        <h3 class="mt-4 font-display font-bold text-xl" data-i18n="f5_t">Comparte por WhatsApp o QR</h3>
+        <p class="mt-2 text-stone-400" data-i18n="f5_d">Envía tus recetas con un mensaje o un código QR.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pro" class="py-24 px-5">
+  <div class="max-w-4xl mx-auto">
+    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-center" data-i18n="pr_h">Precios claros, sin sorpresas</h2>
+    <div class="mt-12 grid md:grid-cols-2 gap-6 items-stretch">
+      <article class="card p-8 flex flex-col">
+        <h3 class="font-display font-bold text-xl" data-i18n="free_t">Gratis</h3>
+        <p class="mt-3 font-display font-extrabold text-5xl">$0</p>
+        <ul class="mt-6 space-y-3 text-stone-300 flex-1">
+          <li>✓ <span data-i18n="free1">3 recetas diarias con IA</span></li>
+          <li>✓ <span data-i18n="free2">Recetas extra viendo anuncios breves</span></li>
+          <li>✓ <span data-i18n="free3">Guardado en la nube</span></li>
+        </ul>
+        <a href="https://play.google.com/store/apps/details?id=com.cooksmart.cooksmart_flutter" target="_blank" rel="noopener" class="btn mt-8 text-center rounded-full border border-white/15 py-3 font-semibold" data-i18n="free_cta">Empezar gratis</a>
+      </article>
+      <article class="p-8 flex flex-col rounded-3xl relative bg-card" style="border:2px solid #FF6B00;box-shadow:0 0 50px -10px rgba(255,80,0,.5)">
+        <span class="absolute -top-3 right-6 flame text-xs font-bold px-3 py-1 rounded-full" data-i18n="pop">Más popular</span>
+        <h3 class="font-display font-bold text-xl">SmartChef Pro</h3>
+        <p class="mt-3 font-display font-extrabold text-5xl flame-text">$1.00 <span class="text-base font-semibold text-stone-400" style="-webkit-text-fill-color:#a8a29e">USD / <span data-i18n="mo">mes</span></span></p>
+        <ul class="mt-6 space-y-3 text-stone-200 flex-1">
+          <li>✓ <span data-i18n="pro1">Recetas e ingredientes ilimitados con IA</span></li>
+          <li>✓ <span data-i18n="pro2">Cero anuncios</span></li>
+          <li>✓ <span data-i18n="pro3">Acceso prioritario</span></li>
+        </ul>
+        <a href="https://play.google.com/store/apps/details?id=com.cooksmart.cooksmart_flutter" target="_blank" rel="noopener" class="btn flame mt-8 text-center rounded-full py-3 font-semibold text-white" data-i18n="pro_cta">Obtener Pro</a>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer class="border-t border-white/10 mt-10 px-5 py-12">
+  <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-8 text-sm text-stone-400">
+    <div>
+      <a href="#" class="flex items-center gap-2 font-display font-extrabold text-lg text-white"><img src="assets/app_icon.png?v=2" alt="SmartChef" class="w-8 h-8 rounded-xl object-cover bg-card">SmartChef</a>
+      <p class="mt-3 max-w-xs" data-i18n="foot_tag">Tu despensa, convertida en recetas.</p>
+    </div>
+    <nav aria-label="Legal" class="flex flex-col gap-2">
+      <a href="privacy.html" class="hover:text-white" data-i18n="l_priv">Política de Privacidad</a>
+      <a href="terms.html" class="hover:text-white" data-i18n="l_terms">Términos de Servicio</a>
+      <a href="delete-account.html" class="hover:text-white" data-i18n="l_del">Eliminación de Cuenta</a>
+    </nav>
+    <div>
+      <p class="text-stone-300" data-i18n="support">Soporte</p>
+      <a href="mailto:smartchefsupport@gmail.com" class="hover:text-white">smartchefsupport@gmail.com</a>
+    </div>
+  </div>
+  <p class="max-w-6xl mx-auto mt-10 text-xs text-stone-500">© 2026 Imagine Factory Apps</p>
+</footer>
+
+<script>
+const T={
+es:{nav_features:'Funciones',nav_how:'Cómo funciona',nav_pro:'SmartChef Pro',nav_cta:'Descargar App',badge:'✨ Asistente Culinario con Inteligencia Artificial',h1a:'Tu despensa ya tiene la cena.',h1b:'SmartChef la cocina contigo.',sub:'Escanea tu despensa y crea recetas personalizadas con IA en segundos. Aprovecha lo que ya tienes, ahorra dinero y di adiós al desperdicio de comida.',gp_small:'DISPONIBLE EN',soon:'Próximamente',ph_scan:'Escaneando tu despensa…',i1:'Tomate',i2:'Cebolla',i3:'Atún en lata',i4:'Pasta',i5:'Ajo',ph_btn:'Crear receta con IA',ph_title:'Pasta cremosa de atún y tomate',s1:'Hierve la pasta 9 minutos.',s2:'Sofríe cebolla y ajo; añade el tomate.',s3:'Mezcla el atún y sirve caliente.',ph_read:'Leer en voz alta',ph_toggle:'Cambiar vista del teléfono',how_h:'De la despensa al plato en tres pasos',st1_t:'Escanea tu despensa',st1_d:'Usa la cámara o elige ingredientes rápidos con un toque.',st2_t:'Ajusta a tu medida',st2_d:'Elige de 1 a 6 porciones, el tiempo (15, 30, 45 o 60 min) y filtros: Desayuno, Comida/Cena, Postre, dificultad y dietas como vegetariana, vegana, keto o sin alérgenos.',st3_t:'Cocina paso a paso',st3_d:'Sigue la receta con temporizadores y lectura en voz alta mientras tienes las manos ocupadas.',feat_h:'Todo lo que necesitas para cocinar sin pensar',f1_t:'Escáner visual con IA',f1_d:'Toma una foto o elige una imagen de tu galería y SmartChef detecta los ingredientes por ti.',f2_t:'Calorías reales por porción',f2_d:'Sabes lo que comes antes de cocinar.',f3_t:'Modo cocina manos libres',f3_d:'La app te lee cada paso en voz alta.',f4_t:'Importa recetas de la web',f4_d:'Pega un enlace y guárdala en tu cuenta.',f5_t:'Comparte por WhatsApp o QR',f5_d:'Envía tus recetas con un mensaje o un código QR.',pr_h:'Precios claros, sin sorpresas',free_t:'Gratis',free1:'3 recetas diarias con IA',free2:'Recetas extra viendo anuncios breves',free3:'Guardado en la nube',free_cta:'Empezar gratis',pop:'Más popular',mo:'mes',pro1:'Recetas e ingredientes ilimitados con IA',pro2:'Cero anuncios',pro3:'Acceso prioritario',pro_cta:'Obtener Pro',foot_tag:'Tu despensa, convertida en recetas.',l_priv:'Política de Privacidad',l_terms:'Términos de Servicio',l_del:'Eliminación de Cuenta',support:'Soporte'},
+en:{nav_features:'Features',nav_how:'How it works',nav_pro:'SmartChef Pro',nav_cta:'Download App',badge:'✨ AI-Powered Culinary Assistant',h1a:'Your pantry already has dinner.',h1b:'SmartChef cooks it with you.',sub:'Scan your pantry and create personalized AI recipes in seconds. Use what you already have, save money and say goodbye to food waste.',gp_small:'GET IT ON',soon:'Coming soon',ph_scan:'Scanning your pantry…',i1:'Tomato',i2:'Onion',i3:'Canned tuna',i4:'Pasta',i5:'Garlic',ph_btn:'Create AI recipe',ph_title:'Creamy tuna & tomato pasta',s1:'Boil the pasta for 9 minutes.',s2:'Sauté onion and garlic; add the tomato.',s3:'Stir in the tuna and serve hot.',ph_read:'Read aloud',ph_toggle:'Switch phone view',how_h:'From pantry to plate in three steps',st1_t:'Scan your pantry',st1_d:'Use the camera or pick quick ingredients with one tap.',st2_t:'Tune it to you',st2_d:'Choose 1 to 6 servings, your time (15, 30, 45 or 60 min) and filters: Breakfast, Lunch/Dinner, Dessert, difficulty and diets like vegetarian, vegan, keto or allergen-free.',st3_t:'Cook step by step',st3_d:'Follow the recipe with timers and read-aloud while your hands are busy.',feat_h:'Everything you need to cook without overthinking',f1_t:'AI visual scanner',f1_d:'Take a photo or pick one from your gallery and SmartChef detects the ingredients for you.',f2_t:'Real calories per serving',f2_d:'Know what you eat before you cook.',f3_t:'Hands-free cooking mode',f3_d:'The app reads every step out loud.',f4_t:'Import recipes from the web',f4_d:'Paste a link and save it to your account.',f5_t:'Share via WhatsApp or QR',f5_d:'Send your recipes with a message or a QR code.',pr_h:'Clear pricing, no surprises',free_t:'Free',free1:'3 daily AI recipes',free2:'Extra recipes by watching short ads',free3:'Cloud saving',free_cta:'Start free',pop:'Most popular',mo:'month',pro1:'Unlimited AI recipes and ingredients',pro2:'Zero ads',pro3:'Priority access',pro_cta:'Get Pro',foot_tag:'Your pantry, turned into recipes.',l_priv:'Privacy Policy',l_terms:'Terms of Service',l_del:'Delete Account',support:'Support'}
+};
+function setLang(l){
+  document.documentElement.lang=l;
+  document.querySelectorAll('[data-i18n]').forEach(e=>{const v=T[l][e.dataset.i18n];if(v)e.textContent=v});
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('active',b.dataset.lang===l));
+  document.title=l==='es'?'SmartChef · Recetas con IA desde tu despensa':'SmartChef · AI recipes from your pantry';
+  try{localStorage.setItem('sc_lang',l)}catch(e){}
+}
+let saved=null;try{saved=localStorage.getItem('sc_lang')}catch(e){}
+setLang(saved||((navigator.language||'es').toLowerCase().startsWith('es')?'es':'en'));
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+
+// Phone demo: scan -> recipe
+const panes=[...document.querySelectorAll('.pane')];let cur=0,timer;
+function show(i){cur=i;panes.forEach((p,k)=>p.classList.toggle('on',k===i))}
+function loop(){clearInterval(timer);timer=setInterval(()=>show((cur+1)%panes.length),4200)}
+document.getElementById('phone').addEventListener('click',()=>{show((cur+1)%panes.length);loop()});
+document.getElementById('phoneToggle').addEventListener('click',()=>{show((cur+1)%panes.length);loop()});
+loop();
+</script>
 </body>
 </html>
